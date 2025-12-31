@@ -1,0 +1,27 @@
+name: PR Validation - Backend
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      # 🔴 THIS IS THE IMPORTANT FIX
+      - name: Grant execute permission for mvnw
+        run: chmod +x mvnw
+
+      - name: Run Tests
+        run: ./mvnw test
